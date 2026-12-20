@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#020602">
+<script src="core/design.js" data-auto="live"></script>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WSK B&amp;T">
+<title>WSK · Budget &amp; To-Do</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="core/theme.css">
+<script>/* not signed in = back to sign-in */ try { if (!localStorage.getItem('wskp_session')) location.replace('index.html'); } catch (e) {}</script>
+<style>
+  body.hub .topbar { grid-template-columns: 1fr auto; }
+  .merge { margin-top: 26px; display: grid; gap: 8px; justify-items: start; }
+  .merge .hint { margin: 0; max-width: 46ch; }
+</style>
+</head>
+<body class="hub">
+<header class="topbar">
+  <div class="brand">WSK://BUDGET·TODO</div>
+  <div class="tb-right" id="tbRight"></div>
+</header>
+
+<main class="wrap">
+  <h1 class="sr-only" data-i="modules"></h1>
+  <nav class="apps" id="apps" data-i-aria="modules"></nav>
+  <section class="merge">
+    <button type="button" class="btn primary" id="merge" data-i="merge"></button>
+    <p class="hint" data-i="merge_hint"></p>
+  </section>
+</main>
+
+<script src="lib/xlsx.full.min.js"></script>
+<script src="core/pm.js"></script>
+<script src="core/menu.js"></script>
+<script src="app/hub.js"></script>
+</body>
+</html>

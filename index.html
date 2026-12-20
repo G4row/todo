@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#020602">
+<script src="core/design.js" data-auto="live"></script>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WSK B&amp;T">
+<title>WSK · Budget &amp; To-Do</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="core/theme.css">
+<script>/* signed in once = straight to the modules */ try { if (localStorage.getItem('wskp_session')) location.replace('hub.html'); } catch (e) {}</script>
+<style>
+  .panel .hint { margin-top: 14px; }
+  .pick-row { display: flex; gap: 8px; align-items: center; }
+</style>
+</head>
+<body class="login">
+<canvas id="rain" aria-hidden="true"></canvas>
+
+<main class="scr">
+  <form id="f" class="panel" autocomplete="off" novalidate>
+    <div class="kicker">[ G4ROW ] · WSK</div>
+    <h1 class="cursor">Budget · To-Do</h1>
+    <p class="sub" data-i="sub"></p>
+
+    <div class="field">
+      <label class="lbl" for="u" data-i="name"></label>
+      <input id="u" type="text" autocapitalize="words" spellcheck="false" maxlength="40" autocomplete="given-name" data-i-ph="name_ph">
+    </div>
+
+    <div class="field">
+      <div class="lbl" data-i="excel"></div>
+      <button type="button" class="btn" id="pick" data-i="pick"></button>
+      <input type="file" id="file" accept=".xlsx,.xlsm,.xls,.ods,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+      <div class="filestat" id="fileStat">
+        <span id="fileTxt"></span>
+        <button type="button" class="link" id="clear" data-i="clear" hidden></button>
+        <span class="sub2" id="fileSub" hidden></span>
+      </div>
+    </div>
+
+    <p class="msg" id="msg" role="alert"></p>
+    <button type="submit" class="btn primary" id="go" data-i="enter"></button>
+    <p class="hint" data-i="excel_hint"></p>
+  </form>
+</main>
+
+<script src="lib/xlsx.full.min.js"></script>
+<script src="core/pm.js"></script>
+<script src="core/rain.js"></script>
+<script src="core/menu.js"></script>
+<script src="app/login.js"></script>
+</body>
+</html>
